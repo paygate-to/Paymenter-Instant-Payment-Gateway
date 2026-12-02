@@ -16,7 +16,7 @@ Instant Paymenter payment gateway to accept credit or debit cards, Google Pay or
   - every callback URL is signed with your `APP_KEY`;
   - repeated and simultaneous confirmations are credited once;
   - the payout must go to your wallet, and the amount received is compared with the invoice total.
-- Works with your own checkout domain and a free dedicated API endpoint ([custom domain guide](https://paygate.to/white-label-api-custom-domain-guide/)).
+- Requires your own checkout domain and a free dedicated API endpoint ([custom domain guide](https://paygate.to/white-label-api-custom-domain-guide/)). The shared api.paygate.to and checkout.paygate.to no longer accept store payments.
 - Fees: **1% + provider fees**.
 
 📘 **Step-by-step guide:** [https://paygate.to/instant-payment-gateway/paymenter/](https://paygate.to/instant-payment-gateway/paymenter/)
@@ -58,10 +58,11 @@ Instant Paymenter payment gateway to accept credit or debit cards, Google Pay or
    | Field | What to enter |
    |---|---|
    | USDC (Polygon) wallet for payouts (required) | Your Polygon address (`0x...`) |
-   | Provider | Leave empty for the hosted page with every available provider (recommended). Enter a provider id such as `wert` or `stripe` to send clients straight to it ([provider list](https://api.paygate.to/control/provider-status)). |
+   | Provider | Leave empty for the hosted page with every available provider (recommended). Enter a provider id such as `wert` or `stripe` to send clients straight to it ([provider list](https://paygate.to/docs/payment-gateway-api/#list-all-providers)). |
    | Fees tolerance | Share of the invoice total (in USD) that must arrive for the invoice to be paid. Default 60%, because card providers take their fee from the payment. |
-   | Dedicated API endpoint | Optional: your free endpoint, e.g. `api-yourshop-1a2b3c.paygate.to` |
-   | Checkout domain, colour | Optional white-label settings for the hosted page |
+   | Dedicated API endpoint | Required: your free endpoint, e.g. `api-yourshop-1a2b3c4d5e6f7a8b9c0d1e2f.paygate.to`, or your own API domain |
+   | Checkout domain | Required: your own checkout domain, e.g. `checkout.yourdomain.com` |
+   | Colour | Optional white-label setting for the hosted page |
 
    Click **Create**.
 5. **Test with an invoice.** The client opens the invoice, clicks **Pay**, chooses the card method and clicks **Pay Now**. They are sent to the secure payment page. When the payment is confirmed, the invoice is marked **Paid** automatically.
