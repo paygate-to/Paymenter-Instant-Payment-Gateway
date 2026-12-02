@@ -23,14 +23,14 @@ use Illuminate\Support\Facades\Route;
 #[ExtensionMeta(
     name: 'PayGate.to Card Payments',
     description: 'Visa, Mastercard, Apple Pay and Google Pay with instant USDC payouts to your own wallet. No KYC.',
-    version: '1.0.0',
+    version: '1.0.1',
     author: 'PayGate.to',
     url: 'https://paygate.to/instant-payment-gateway/paymenter/',
     icon: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgLTQgNjYgNTIiPjxnIHRyYW5zZm9ybT0icm90YXRlKC0yMCAzMyAyMSkiPjxyZWN0IHg9IjE3IiB5PSI1IiB3aWR0aD0iNDEiIGhlaWdodD0iMjYiIHJ4PSI1LjUiIGZpbGw9IiMzYTVhOTciIHN0cm9rZT0iIzBmMTcyMCIgc3Ryb2tlLXdpZHRoPSIyLjQiLz48cmVjdCB4PSIxNyIgeT0iMTEiIHdpZHRoPSI0MSIgaGVpZ2h0PSI1LjQiIGZpbGw9IiMwZjE3MjAiLz48L2c+PHJlY3QgeD0iNSIgeT0iMTUiIHdpZHRoPSI0OCIgaGVpZ2h0PSIzMCIgcng9IjYiIGZpbGw9IiM2OGM0ZGQiIHN0cm9rZT0iIzBmMTcyMCIgc3Ryb2tlLXdpZHRoPSIyLjYiLz48cmVjdCB4PSIxMiIgeT0iMjIiIHdpZHRoPSIxMSIgaGVpZ2h0PSI4LjYiIHJ4PSIyIiBmaWxsPSIjZjRiMjNlIiBzdHJva2U9IiMwZjE3MjAiIHN0cm9rZS13aWR0aD0iMS41Ii8+PHJlY3QgeD0iMTIiIHk9IjM1LjUiIHdpZHRoPSIyOCIgaGVpZ2h0PSIzLjEiIHJ4PSIxLjU1IiBmaWxsPSIjZWFmOGZjIi8+PC9zdmc+'
 )]
 class PayGateCard extends Gateway
 {
-    public const MODULE_VERSION = '1.0.0';
+    public const MODULE_VERSION = '1.0.1';
     private const NAME = 'PayGateCard';
     private const CALLBACK_ROUTE = 'extensions.gateways.paygatecard.callback';
 
