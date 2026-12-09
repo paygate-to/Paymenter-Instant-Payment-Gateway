@@ -22,13 +22,14 @@ Instant Paymenter payment gateway to accept credit or debit cards, Google Pay or
 
 📘 **Step-by-step guide:** [https://paygate.to/instant-payment-gateway/paymenter/](https://paygate.to/instant-payment-gateway/paymenter/)
 
-![Card gateway settings in Paymenter](screenshots/settings.png)
+![Card gateway settings in Paymenter: USDC (Polygon) wallet, dedicated API endpoint and checkout domain](screenshots/settings.png)
 
 ## Requirements
 
 - **Paymenter 1.4 or newer.** Tested on 1.5.9.
 - Paymenter must be reachable at its public **https** address, and **Settings › General › App URL** must be that address. Payment confirmations are sent to `https://your-site/extensions/gateways/paygatecard/callback`.
 - A USDC (Polygon) wallet address.
+- A free [dedicated API endpoint](https://paygate.to/white-label-api-custom-domain-guide/#dedicated-endpoint) and your own checkout domain, or the free `workers.dev` address of a Cloudflare worker if you have no domain ([custom domain guide](https://paygate.to/white-label-api-custom-domain-guide/), [no-domain setup](https://paygate.to/white-label-api-custom-domain-guide/#no-domain)).
 
 ## Installation
 
