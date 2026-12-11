@@ -74,6 +74,11 @@ class PayGateCard extends Gateway
                 'type' => 'text',
                 'description' => 'Required. Your free DDoS-protected endpoint from https://paygate.to/white-label-api-custom-domain-guide/#dedicated-endpoint, for example api-yourshop-1a2b3c4d5e6f7a8b9c0d1e2f.paygate.to, or your own API domain. The shared api.paygate.to is no longer accepted.',
                 'required' => true,
+                'validation' => [static fn () => static function ($attribute, $value, $fail) {
+                    if (self::pgApiHostFrom((string) $value) === '') {
+                        $fail('Enter your dedicated API endpoint (api-….paygate.to) or your own API domain. The shared api.paygate.to is no longer accepted.');
+                    }
+                }],
             ],
             [
                 'name' => 'checkout_domain',
@@ -81,6 +86,11 @@ class PayGateCard extends Gateway
                 'type' => 'text',
                 'description' => 'Required. Your own white-label checkout domain, for example checkout.yourdomain.com (custom domain guide: https://paygate.to/white-label-api-custom-domain-guide/). PayGate addresses such as checkout.paygate.to are no longer accepted.',
                 'required' => true,
+                'validation' => [static fn () => static function ($attribute, $value, $fail) {
+                    if (self::pgCheckoutHostFrom((string) $value) === '') {
+                        $fail('Enter your own checkout domain, for example checkout.yourdomain.com. PayGate addresses such as checkout.paygate.to are no longer accepted.');
+                    }
+                }],
             ],
             [
                 'name' => 'theme',
@@ -228,7 +238,12 @@ class PayGateCard extends Gateway
      */
     private function pgApiHost(): string
     {
-        $host = self::pgHost((string) $this->config('api_domain'), '');
+        return self::pgApiHostFrom((string) $this->config('api_domain'));
+    }
+
+    private static function pgApiHostFrom(string $value): string
+    {
+        $host = self::pgHost($value, '');
         if (preg_match('/^api-(?:[a-z0-9]{1,34}-)?[0-9a-f]{24}\.paygate\.to$/', $host)) {
             return $host;
         }
@@ -239,7 +254,12 @@ class PayGateCard extends Gateway
     /** Your own checkout domain; PayGate addresses such as checkout.paygate.to are not accepted. '' when not set up. */
     private function pgCheckoutHost(): string
     {
-        $host = self::pgHost((string) $this->config('checkout_domain'), '');
+        return self::pgCheckoutHostFrom((string) $this->config('checkout_domain'));
+    }
+
+    private static function pgCheckoutHostFrom(string $value): string
+    {
+        $host = self::pgHost($value, '');
 
         return self::pgIsPayGateHost($host) ? '' : $host;
     }
